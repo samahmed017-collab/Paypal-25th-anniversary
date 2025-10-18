@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PayPal— 25th Anniversary Airdrop Contest</title>
+  <meta name="description" content="Official PayPal 25th Anniversary Airdrop Contest — Win a share of $150,000 in crypto altcoins.">
+
+ <div style="margin-top:18px">
+        <h3>paypal.com</h3>
+        <div class="gallery" id="gallery">
+          <img src="https://uploads.onecompiler.io/43ycj2m29/43zxb3nqf/Unknown-4.png" alt="promo1" onerror="this.style.display='none'">
+          <img src="assets/images/promo2.jpg" alt="promo2" onerror="this.style.display='none'">
+          <img src="assets/images/promo3.jpg" alt="promo3" onerror="this.style.display='none'">
+          <img src="assets/images/promo4.jpg" alt="promo4" onerror="this.style.display='none'">
+          <img src="assets/images/promo5.jpg" alt="promo5" onerror="this.style.display='none'">
+          <img src="assets/images/promo6.jpg" alt="promo6" onerror="this.style.display='none'">
+        </div>
+  <style>
+    /* PayPal-themed colors and styles */
+    :root {
+      --accent-start: #0070ba; /* gradient start */
+      --accent-end: #003087;   /* gradient end */
+      --bg: #ffffff;           /* page background */
+      --card: #ffffff;         /* cards white */
+      --muted: #f5f7fb;        /* light muted text */
+      --text-light:  #003087;   /* white text */
+      --text-dark: #111111;    /* dark text for cards */
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-light);
+    }
+
+    .site-hero {
+      background-image: var(--hero, url('assets/images/hero.jpg'));
+      background-size: cover;
+      background-position: center;
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      padding: 64px 20px;
+      color: var(--text-light);
+      text-shadow: 0 3px 12px rgba(0,0,0,0.28);
+    }
+
+    .hero-inner { 
+      max-width: 1200px; 
+      margin: 0 auto; 
+      display: flex; 
+      gap: 32px; 
+      align-items: center; 
+    }
+
+    .hero-copy {
+      flex: 1;
+    }
+
+    .hero-copy h1 { 
+      margin: 0; 
+      font-size: 44px; 
+      line-height: 1.02; 
+    }
+
+    .hero-copy p.lead { 
+      margin: 12px 0 18px; 
+      font-size: 18px; 
+      opacity: 0.98; 
+    }
+
+    .hero-cta { display: flex; gap: 12px; }
+
+    .btn {
+      background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+      color: #fff;
+      border: 0;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    }
+
+    .btn.outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #fff;
+    }
+
+    .hero-art {
+      width: 360px;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-art img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.12);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+      color: var(--text-dark);
+    }
+
+    form label { display: block; margin: 10px 0 6px; font-weight: 600; color: var(--text-dark); }
+    input, select, textarea {
+      width: 100%; padding: 10px; border-radius: 8px;
+      border: 1px solid #e6eef8;
+      font-size: 14px;
+    }
+    .row { display: flex; gap: 12px; }
+    .row > * { flex: 1; }
+
+    .meta { margin-top: 12px; color: #6b7280; font-size: 14px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 80;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 720px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      color: var(--text-dark);
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .gallery img:hover { transform: scale(1.05); }
+
+    /* Countdown */
+    .countdown {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    .countdown .unit {
+      background: #f1f5f9;
+      padding: 12px 16px;
+      border-radius: 8px;
+      text-align: center;
+      min-width: 72px;
+      color: #111;
+    }
+
+    .countdown .value { font-size: 20px; font-weight: 700; }
+    .countdown .label { font-size: 12px; color: #6b7280; }
+
+    .terms { font-size: 14px; color: #6b7280; margin-top: 12px; }
+    footer { text-align: center; padding: 24px; color: var(--text-light); font-size: 13px; }
+
+    @media (max-width:760px) {
+      .hero-copy h1 { font-size: 28px; }
+      .hero-inner { flex-direction: column; align-items: flex-start; }
+      .hero-art { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="site-hero" style="--hero: url('assets/images/hero.jpg')">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <h1>PayPal — 25th Anniversary Airdrop</h1>
+        <p class="lead">Celebrate 25 years of digital finance. Enter to win a share of <strong>$150,000</strong> in selected crypto altcoins. Terms & Conditions apply.</p>
+        <div class="hero-cta">
+          <button class="btn" id="openModal">Enroll Now</button>
+          <a href="#entry" class="btn outline">Click to Participation</a>
+        </div>
+
+        <div class="countdown" id="countdown" aria-live="polite" style="margin-top:18px">
+          <div class="unit"><div class="value" id="cdDays">--</div><div class="label">Days</div></div>
+          <div class="unit"><div class="value" id="cdHours">--</div><div class="label">Hours</div></div>
+          <div class="unit"><div class="value" id="cdMinutes">--</div><div class="label">Minutes</div></div>
+          <div class="unit"><div class="value" id="cdSeconds">--</div><div class="label">Seconds</div></div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <img src="assets/images/hero-panel.png" alt="25th anniversary" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="card">
+      <h2 id="entry">Official Entry Form</h2>
+      <p class="meta">Complete the form below. By submitting you agree to the <a href="#terms">Terms & Conditions</a>.</p>
+
+      <form id="mainForm" style="margin-top:14px" novalidate>
+        <div class="row">
+          <div>
+            <label for="fullName">Full name *</label>
+            <input id="fullName" name="fullName" type="text" required>
+          </div>
+          <div>
+            <label for="age">Age *</label>
+            <input id="age" name="age" type="number" min="13" max="120" required>
+          </div>
+        </div>
+
+        <label for="email">Email address *</label>
+        <input id="email" name="email" type="email" required>
+
+        <label for="phone">Phone number *</label>
+        <input id="phone" name="phone" type="tel" placeholder="+1 (800) 917-4715" required>
+
+        <label for="country">Country</label>
+        <select id="country" name="country">
+          <option value="">Select your country</option>
+          <option>India</option>
+          <option>United States</option>
+          <option>United Kingdom</option>
+          <option>Canada</option>
+          <option>Australia</option>
+          <option>Other</option>
+        </select>
+
+        <label for="notes">Date of birth (optional)</label>
+        <textarea id="notes" name="notes" rows="3"></textarea>
+
+        <label style="display:flex;align-items:center;gap:10px;margin-top:12px">
+          <input type="checkbox" id="agreeTosMain" required>
+          <span class="meta">I agree to the <a href="#terms">Terms & Conditions</a> (required)</span>
+        </label>
+
+        <div style="display:flex;gap:12px;margin-top:14px;align-items:center">
+          <button type="submit" class="btn">Submit entry</button>
+          <button type="button" id="downloadCsvBtn" class="btn" style="background:#e6eef8;color:#003087">Download CSV</button>
+          <div style="margin-left:auto" class="meta">Entries stored locally and optionally in Google Sheet</div>
+        </div>
+      </form>
+
+      <div id="message" style="margin-top:12px"></div>
+
+      <div style="margin-top:18px">
+        <h3>Event Gallery</h3>
+        <div class="gallery" id="gallery">
+          <img src="https://uploads.onecompiler.io/43ycj2m29/43zxkyq5m/download%20(2).jpeg" alt="promo1" onerror="this.style.display='none'">
+          <img src="https://uploads.onecompiler.io/43ycj2m29/43zxkyq5m/image1.png" alt="promo2" onerror="this.style.display='none'">
+          <img src="https://uploads.onecompiler.io/43ycj2m29/43zxkyq5m/download%20(3).jpeg" alt="promo3" onerror="this.style.display='none'">
+          <img src="https://uploads.onecompiler.io/43ycj2m29/43zxkyq5m/images%20(1).jpeg" alt="promo4" onerror="this.style.display='none'">
+          <img src="assets/images/promo5.jpg" alt="promo5" onerror="this.style.display='none'">
+          <img src="assets/images/promo6.jpg" alt="promo6" onerror="this.style.display='none'">
+        </div>
+      </div>
+
+      <section id="terms" class="terms">
+        <h3>Terms & Conditions — PayPal × X.com 25th Anniversary Airdrop</h3>
+        <p><strong>Organizer:</strong> This contest is jointly organized by PayPal Holdings, Inc. and X.com, in celebration of their 25th anniversary merger milestone.</p>
+        <p><strong>Eligibility:</strong> Open to individuals aged 13 years or older worldwide. Entrants must provide valid contact information. Employees, affiliates, and immediate family members of PayPal or X.com are not eligible.</p>
+        <p><strong>Contest Period:</strong> Entries are accepted until <strong>November 30, 2025, 23:59:59 IST (UTC+05:30)</strong>. Winners will be announced by January 15, 2026.</p>
+        <p><strong>Prizes:</strong> A total pool of <strong>$150,000 USD</strong> in various verified crypto altcoins will be distributed among eligible winners. Exchange rates at the time of payout will apply.</p>
+        <p><strong>Verification & KYC:</strong> All winners will undergo standard identity verification (KYC) before receiving prizes. Failure to complete verification within 30 days may result in disqualification and reallocation of the prize.</p>
+        <p><strong>Disqualification:</strong> The organizers reserve the right to disqualify any entrant suspected of fraudulent behavior, multiple entries, or breach of contest rules.</p>
+        <p><strong>Taxes:</strong> All federal, state, and local taxes associated with winning are the responsibility of the recipient.</p>
+        <p><strong>Legal Disclaimer:</strong> This promotion is not sponsored, endorsed, or administered by any external social media platform. Participation constitutes agreement to these Terms and Conditions and acknowledgment of the official decisions of the organizers as final and binding.</p>
+        <p><strong>Contact:</strong> For questions, please email <a href="mailto:airdrop-support@paypalx25.com">airdrop-support@paypalx25.com</a>.</p>
+      </section>
+
+    </section>
+  </main>
+
+  <footer>
+    &copy; About  Newsroom  Jobs  Developers Partners.
+  </footer>
+
+<footer style="background: linear-gradient(180deg, #001435 43.89%, #003087 102%); color:#ffffff; font-family:Inter,system-ui,sans-serif;">
+  <div class="footer-container">
+    
+    
+    
+    <!-- Personal -->
+    <div class="footer-col">
+      <h4>Personal</h4>
+      <ul>
+        <li><a href="#" class="footer-link">Know your customer (KYC)</a></li>
+        <li><a href="#" class="footer-link">Online Security</a></li>
+        <li><a href="#" class="footer-link">Fraud Prevention</a></li>
+        <li><a href="#" class="footer-link">Phishing</a></li>
+      </ul>
+    </div>
+
+    <!-- Small Business -->
+    <div class="footer-col">
+      <h4>Small Business</h4>
+      <ul>
+        <li><a href="#" class="footer-link">Accept Payments</a></li>
+        <li><a href="#" class="footer-link">Online Checkout</a></li>
+        <li><a href="#" class="footer-link">Payment Links</a></li>
+        <li><a href="#" class="footer-link">Invoicing</a></li>
+      </ul>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="footer-col">
+      <h4>Enterprise</h4>
+      <ul>
+        <li><a href="#" class="footer-link">Recurring Payments</a></li>
+        <li><a href="#" class="footer-link">Checkout Integration</a></li>
+        <li><a href="#" class="footer-link">Business Operations</a></li>
+        <li><a href="#" class="footer-link">Risk Management</a></li>
+      </ul>
+    </div>
+
+    <!-- Partners -->
+    <div class="footer-col">
+      <h4>Partners</h4>
+      <ul>
+        <li><a href="#" class="footer-link">Platforms & Marketplaces</a></li>
+        <li><a href="#" class="footer-link">Reporting Tools</a></li>
+      </ul>
+    </div>
+
+    <!-- Useful Info -->
+    <div class="footer-col">
+      <h4>Useful Info</h4>
+      <ul>
+        <li><a href="#" class="footer-link">Foreign Inward Remittance Advise (FIRA)</a></li>
+        <li><a href="#" class="footer-link">Tax Deducted at Source & Ariba registration</a></li>
+        <li><a href="#" class="footer-link">Help Centre</a></li>
+        <li><a href="#" class="footer-link">Contact Us</a></li>
+        <li><a href="#" class="footer-link">Fees</a></li>
+        <li><a href="#" class="footer-link">Security</a></li>
+        <li><a href="#" class="footer-link">Shop</a></li>
+        <li><a href="#" class="footer-link">See all countries/regions</a></li>
+      </ul>
+    </div>
+
+    <!-- About & Legal -->
+    <div class="footer-col">
+      <h4>About & Legal</h4>
+      <ul>
+        <li><a href="#" class="footer-link">Newsroom</a></li>
+        <li><a href="#" class="footer-link">Jobs</a></li>
+        <li><a href="#" class="footer-link">Developers</a></li>
+        <li><a href="#" class="footer-link">Partners</a></li>
+        <li><a href="#" class="footer-link">Accessibility</a></li>
+        <li><a href="#" class="footer-link">Cookies</a></li>
+        <li><a href="#" class="footer-link">Privacy</a></li>
+        <li><a href="#" class="footer-link">CSR</a></li>
+        <li><a href="#" class="footer-link">Annual Returns</a></li>
+        <li><a href="#" class="footer-link">Legal</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Disclaimer & Notes -->
+  <div class="footer-disclaimer">
+    <p>PayPal Services in United states of America are provided by PayPal Payments Private Limited (CIN U74990MH2009PTC194653). Users are advised to read the terms and conditions carefully.</p>
+    <p>When you visit or interact with our sites, services, applications, tools or messaging, we or our authorised service providers may use cookies, web beacons, and other similar technologies for storing information to help provide you with a better, faster and safer experience and for advertising purposes. <a href="#" class="footer-link">Learn more here</a>.</p>
+    <p><strong>BUYER PROTECTION:</strong> Buyer protection is available on eligible purchases only. Time limits and other terms apply. See the Buyer protection section of your local User Agreement for more information.</p>
+    <p>All screen images are for illustrative purposes only.</p>
+  </div>
+
+  <style>
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      font-size: 14px;
+    }
+    .footer-col h4 {
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      line-height: 1.8;
+    }
+    .footer-logo {
+      height: 32px;
+      margin-bottom: 12px;
+    }
+    .footer-link {
+      color: #ffffff;
+      text-decoration: none;
+      transition: color 0.3s, text-shadow 0.3s;
+    }
+    .footer-link:hover {
+      color: #00aaff;
+      text-shadow: 0 0 6px #00aaff;
+    }
+    .footer-disclaimer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      color: #cbd5e1;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .footer-container {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      .footer-container {
+        grid-template-columns: 1fr;
+      }
+      .footer-col {
+        margin-bottom: 24px;
+      }
+    }
+  </style>
+</footer>
+
+  <!-- Modal (same form as embedded form) -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">Quick Entry — 25th Anniversary Airdrop</h2>
+      <form id="modalForm">
+        <div style="display:flex;gap:12px">
+          <div style="flex:1">
+            <label for="m_name">Full name *</label>
+            <input id="m_name" name="m_name" required>
+          </div>
+          <div style="width:120px">
+            <label for="m_age">Age *</label>
+            <input id="m_age" name="m_age" type="number" min="13" required>
+          </div>
+        </div>
+        <label for="m_email">Email *</label>
+        <input id="m_email" name="m_email" type="email" required>
+        <label for="m_phone">Phone *</label>
+        <input id="m_phone" name="m_phone" required>
+
+        <label style="display:flex;align-items:center;gap:10px;margin-top:12px">
+          <input type="checkbox" id="agreeTosModal" required>
+          <span class="meta">I agree to the <a href="#terms">Terms & Conditions</a></span>
+        </label>
+
+        <div style="display:flex;gap:12px;margin-top:12px">
+          <button class="btn" type="submit">Submit</button>
+          <button type="button" id="closeModal" class="btn" style="background:#e6eef8;color:#003087">Close</button>
+        </div>
+        <div id="modalMessage" style="margin-top:12px"></div>
+      </form>
+    </div>
+  </div>
+<!-- Logo Section -->
+    <div class="footer-col logo-col">
+      <img src="https://uploads.onecompiler.io/43ycj2m29/43zxkyq5m/download%20(1).png" alt="PayPal Logo" class="footer-logo">
+      <p>© 2025 PayPal.com. Celebrating 25 Years of Digital Finance.</p>
+    </div>
+
+  <script>
+    // Countdown, form handling, CSV download, gallery lightbox
+    const SCRIPT_URL = '';
+    const COUNTDOWN_TARGET = new Date('2025-11-30T23:59:59+05:30');
+    const STORAGE_KEY = 'pg_airdrop_entries_final_v1';
+
+    function showMsg(target, text, type='success'){
+      target.innerHTML = `<div style="padding:12px;border-radius:8px;background:${type==='success'? '#ecfdf5':'#fff0f0'};border-left:4px solid ${type==='success'? '#16a34a':'#dc2626'}">${text}</div>`;
+      setTimeout(()=> target.innerHTML='', 6000);
+    }
+
+    async function submitEntry(entry){
+      const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      arr.push(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+      if(SCRIPT_URL){
+        try{
+          const resp = await fetch(SCRIPT_URL, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(entry)});
+          if(!resp.ok) console.warn('Sheet upload failed', resp.statusText);
+        }catch(err){ console.warn('Sheet upload error', err); }
+      }
+    }
+
+    document.getElementById('mainForm').addEventListener('submit', async e=>{
+      e.preventDefault();
+      const f = e.target;
+      if(!f.checkValidity()){ showMsg(document.getElementById('message'),'Please complete required fields','error'); return; }
+      const entry = { fullName: f.fullName.value.trim(), email: f.email.value.trim(), age: f.age.value.trim(), phone: f.phone.value.trim(), country: f.country.value, notes: f.notes.value || '', agreed: !!f.querySelector('#agreeTosMain')?.checked, createdAt: new Date().toISOString() };
+      await submitEntry(entry);
+      f.reset();
+      showMsg(document.getElementById('message'),'Your official contest entry has been submitted successfully.');
+    });
+
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    document.getElementById('openModal').addEventListener('click', ()=>{ modalBackdrop.style.display='flex'; modalBackdrop.setAttribute('aria-hidden','false'); });
+    document.getElementById('closeModal').addEventListener('click', ()=>{ modalBackdrop.style.display='none'; modalBackdrop.setAttribute('aria-hidden','true'); });
+    modalBackdrop.addEventListener('click', (ev)=>{ if(ev.target===modalBackdrop){ modalBackdrop.style.display='none'; modalBackdrop.setAttribute('aria-hidden','true'); }});
+
+    document.getElementById('modalForm').addEventListener('submit', async e=>{
+      e.preventDefault();
+      const f = e.target;
+      if(!f.checkValidity()){ showMsg(document.getElementById('modalMessage'),'Please complete required fields','error'); return; }
+      const entry = { fullName: f.m_name.value.trim(), email: f.m_email.value.trim(), age: f.m_age.value.trim(), phone: f.m_phone.value.trim(), country: '', notes: '', agreed: !!f.querySelector('#agreeTosModal')?.checked, createdAt: new Date().toISOString() };
+      await submitEntry(entry);
+      f.reset();
+      modalBackdrop.style.display='none';
+      showMsg(document.getElementById('message'),'Your official contest entry has been submitted successfully.');
+    });
+
+    document.getElementById('downloadCsvBtn').addEventListener('click', ()=>{
+      const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if(!arr.length){ alert('No entries to download'); return; }
+      const headers = ['Full name','Email','Age','Phone','Country','Notes','Agreed','Created At'];
+      const lines = [headers.join(',')];
+      arr.forEach(r=>{
+        const row = [r.fullName||'', r.email||'', r.age||'', r.phone||'', r.country||'', (r.notes||'').replace(/\n/g,' '), r.agreed? 'YES':'NO', r.createdAt||''];
+        const safe = row.map(c=>'"'+(c||'').toString().replace(/"/g,'""')+'"');
+        lines.push(safe.join(','));
+      });
+      const blob = new Blob([lines.join('\n')], {type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='airdrop_entries.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    function startCountdown(target){
+      const daysEl = document.getElementById('cdDays');
+      const hoursEl = document.getElementById('cdHours');
+      const minsEl = document.getElementById('cdMinutes');
+      const secsEl = document.getElementById('cdSeconds');
+
+      function tick(){
+        const now = new Date();
+        const diff = target - now;
+        if(diff <= 0){
+          daysEl.textContent = '0'; hoursEl.textContent='0'; minsEl.textContent='0'; secsEl.textContent='0';
+          document.getElementById('countdown').innerHTML = '<strong>🎉 Contest Closed — Winners Announced Soon!</strong>';
+          clearInterval(timer);
+          return;
+        }
+        const s = Math.floor(diff/1000);
+        const days = Math.floor(s / 86400);
+        const hours = Math.floor((s % 86400) / 3600);
+        const mins = Math.floor((s % 3600) / 60);
+        const secs = s % 60;
+        daysEl.textContent = String(days);
+        hoursEl.textContent = String(hours).padStart(2,'0');
+        minsEl.textContent = String(mins).padStart(2,'0');
+        secsEl.textContent = String(secs).padStart(2,'0');
+      }
+      tick();
+      const timer = setInterval(tick,1000);
+    }
+    startCountdown(COUNTDOWN_TARGET);
+
+    document.getElementById('gallery').addEventListener('click', e=>{
+      if(e.target.tagName !== 'IMG') return;
+      const src = e.target.src;
+      const lb = document.createElement('div');
+      lb.style.position='fixed';lb.style.inset=0;lb.style.background='rgba(2,6,23,0.85)';lb.style.display='flex';lb.style.alignItems='center';lb.style.justifyContent='center';lb.style.zIndex=1200;
+      const img = document.createElement('img'); img.src = src; img.style.maxWidth='92%'; img.style.maxHeight='92%'; img.style.borderRadius='8px';
+      lb.appendChild(img);
+      lb.addEventListener('click', ()=> lb.remove());
+      document.body.appendChild(lb);
+    });
+  </script>
+</body>
+</html>
